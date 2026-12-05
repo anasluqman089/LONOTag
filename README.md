@@ -25,12 +25,10 @@ So **LonoTag** is a spin off of the Kodak Slidetag but without the tracking feat
 2. Install **`Adafruit SPIFlash`** and **`SdFat - Adafruit Fork`** via the Arduino Library Manager.
 3. Connect the XIAO nRF52840 via USB-C and upload **`Firmware/LonoTag.ino`**.
 
-### 2. Uploading Photos (`Firmware/index.html`)
+### 2. Uploading Photos (`index.html`)
 1. Open **`index.html`** in your web browser.
 2. Click **1. Choose Photo**, drag to pan, and adjust the **Zoom** slider to preview the live 6-color dithered result.
 3. Hold the physical button on your **LonoTag** for **2 seconds** until the blue LED turns on, click **2. Connect LonoTag (BLE)**, and click **3. Send to Keychain**.
-
----
 
 ## Assembly Guide
 
@@ -38,8 +36,6 @@ So **LonoTag** is a spin off of the Kodak Slidetag but without the tracking feat
 2. **Bottom-Side Hand Soldering:** Align the standard **Seeed Studio XIAO nRF52840** flat on the `U1` footprint (USB-C facing outward), tack the castellated edge pads and underside `VBAT`/`GND` pads, and solder `SW1` and the `3.7V` LiPo leads (`TP1 = VBAT+`, `TP2 = GND-`).
 3. **Display Mounting:** Adhere the bare 1.54" Spectra 6 glass flat onto the back side of the PCB using thin `0.15 mm` double-sided acrylic tape, wrap the 24-pin flex ribbon cleanly around the board edge, and lock it into `J1`.
 4. **Magnetic Enclosure:** Press-fit four `3 × 1 mm` N52 neodymium magnets into the corners of the main 3D-printed housing and four matching-polarity magnets into the removable front slide bezel.
-
----
 
 ## Bill of Materials (BOM)
 
