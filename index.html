@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LonoTag — Spectra 6 Photo Uploader</title>
+  <style>
+    :root {
+      --bg: #121214;
+      --card: #1c1c21;
+      --accent: #f5b400;
+      --accent-hover: #ffca28;
+      --text: #f4f4f6;
+      --muted: #9a9aa6;
+      --border: #2e2e36;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+    .app {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.25rem; margin: 0; letter-spacing: 0.4px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #2b2b33;
+      color: var(--muted);
+    }
+    .badge.connected { background: rgba(46, 204, 113, 0.18); color: #2ecc71; }
+    .slide-mount {
+      background: #e9e6dc;
+      padding: 26px;
+      border-radius: 14px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.18);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .slide-label {
+      color: #b83227;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    canvas {
+      width: 240px;
+      height: 240px;
+      background: #ffffff;
+      border: 3px solid #222;
+      border-radius: 4px;
+      image-rendering: pixelated;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas:active { cursor: grabbing; }
+    .hint {
+      color: #5c5b57;
+      font-size: 0.72rem;
+      margin-top: 6px;
+    }
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
+    select, button, .file-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #26262d;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+    button:hover, .file-btn:hover { background: #303039; }
+    button.primary {
+      background: var(--accent);
+      color: #141414;
+      border: none;
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="file"] { display: none; }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #26262d;
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+    #status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>LonoTag Studio</h1>
+      <span id="bleStatus" class="badge">Disconnected</span>
+    </header>
+
+    <div class="slide-mount">
+      <div class="slide-label">KODACHROME • LONOTAG 240×240</div>
+      <canvas id="previewCanvas" width="240" height="240"></canvas>
+      <div class="hint">Drag image to pan • Use slider to zoom</div>
+    </div>
+
+    <div class="controls">
+      <label class="file-btn">
+        1. Choose Photo
+        <input type="file" id="fileInput" accept="image/*" />
+      </label>
+
+      <div class="slider-row">
+        <span>Zoom</span>
+        <input type="range" id="zoomSlider" min="0.5" max="3.0" step="0.02" value="1.0" />
+      </div>
+
+      <div class="slider-row">
+        <span>Slot</span>
+        <select id="slotSelect" style="flex:1; padding: 8px;">
+          <option value="0">Photo Slot 1 (Default)</option>
+          <option value="1">Photo Slot 2</option>
+          <option value="2">Photo Slot 3</option>
+          <option value="3">Photo Slot 4</option>
+          <option value="4">Photo Slot 5</option>
+          <option value="5">Photo Slot 6</option>
+          <option value="6">Photo Slot 7</option>
+          <option value="7">Photo Slot 8</option>
+        </select>
+      </div>
+
+      <button id="connectBtn">2. Connect LonoTag (BLE)</button>
+      <button id="sendBtn" class="primary" disabled>3. Send to Keychain</button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div id="status">Hold LonoTag button for 2s to wake Bluetooth</div>
+    </div>
+  </div>
+
+  <canvas id="rawCanvas" width="240" height="240" style="display:none;"></canvas>
+  <script>
+    const SERVICE_UUID = "19b10000-e8f2-537e-4f6c-d104768a1214";
+    const CMD_CHAR_UUID = "19b10001-e8f2-537e-4f6c-d104768a1214";
+    const DATA_CHAR_UUID = "19b10002-e8f2-537e-4f6c-d104768a1214";
+
+    const SPECTRA6_PALETTE = [
+      { name: "Black",  r: 18,  g: 18,  b: 20,  code: 0x0 },
+      { name: "White",  r: 242, g: 242, b: 240, code: 0x1 },
+      { name: "Yellow", r: 235, g: 210, b: 25,  code: 0x2 },
+      { name: "Red",    r: 195, g: 38,  b: 32,  code: 0x3 },
+      { name: "Blue",   r: 32,  g: 75,  b: 175, code: 0x5 },
+      { name: "Green",  r: 36,  g: 135, b: 58,  code: 0x6 }
+    ];
+
+    const previewCanvas = document.getElementById("previewCanvas");
+    const previewCtx = previewCanvas.getContext("2d");
+    const rawCanvas = document.getElementById("rawCanvas");
+    const rawCtx = rawCanvas.getContext("2d");
+
+    const fileInput = document.getElementById("fileInput");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const slotSelect = document.getElementById("slotSelect");
+    const connectBtn = document.getElementById("connectBtn");
+    const sendBtn = document.getElementById("sendBtn");
+    const bleStatus = document.getElementById("bleStatus");
+    const statusText = document.getElementById("status");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressBar = document.getElementById("progressBar");
+
+    let loadedImg = null;
+    let imgOffsetX = 0, imgOffsetY = 0, imgScale = 1.0;
+    let isDragging = false, dragStartX = 0, dragStartY = 0;
+    let packedBuffer = null;
+
+    let bleDevice = null;
+    let cmdChar = null;
+    let dataChar = null;
+
+    function drawPlaceholder() {
+      previewCtx.fillStyle = "#ffffff";
+      previewCtx.fillRect(0, 0, 240, 240);
+      previewCtx.fillStyle = "#222";
+      previewCtx.font = "bold 14px sans-serif";
+      previewCtx.textAlign = "center";
+      previewCtx.fillText("Select a photo to preview", 120, 115);
+      previewCtx.font = "12px sans-serif";
+      previewCtx.fillStyle = "#666";
+      previewCtx.fillText("6-Color E Ink Dithering", 120, 136);
+    }
+    drawPlaceholder();
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          const minSide = Math.min(img.width, img.height);
+          imgScale = 240 / minSide;
+          zoomSlider.min = (imgScale * 0.5).toFixed(2);
+          zoomSlider.max = (imgScale * 3.0).toFixed(2);
+          zoomSlider.value = imgScale.toFixed(2);
+          imgOffsetX = (240 - img.width * imgScale) / 2;
+          imgOffsetY = (240 - img.height * imgScale) / 2;
+          renderAndDither();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    zoomSlider.addEventListener("input", () => {
+      if (!loadedImg) return;
+      const newScale = parseFloat(zoomSlider.value);
+      const centerX = 120, centerY = 120;
+      imgOffsetX = centerX - (centerX - imgOffsetX) * (newScale / imgScale);
+      imgOffsetY = centerY - (centerY - imgOffsetY) * (newScale / imgScale);
+      imgScale = newScale;
+      renderAndDither();
+    });
+
+    previewCanvas.addEventListener("pointerdown", (e) => {
+      if (!loadedImg) return;
+      isDragging = true;
+      dragStartX = e.clientX - imgOffsetX;
+      dragStartY = e.clientY - imgOffsetY;
+      previewCanvas.setPointerCapture(e.pointerId);
+    });
+    previewCanvas.addEventListener("pointermove", (e) => {
+      if (!isDragging || !loadedImg) return;
+      imgOffsetX = e.clientX - dragStartX;
+      imgOffsetY = e.clientY - dragStartY;
+      renderAndDither();
+    });
+    previewCanvas.addEventListener("pointerup", () => { isDragging = false; });
+
+    function findClosestColor(r, g, b) {
+      let best = SPECTRA6_PALETTE[0];
+      let minDist = Infinity;
+      for (const c of SPECTRA6_PALETTE) {
+        const dr = r - c.r;
+        const dg = g - c.g;
+        const db = b - c.b;
+        const dist = dr * dr + dg * dg + db * db;
+        if (dist < minDist) {
+          minDist = dist;
+          best = c;
+        }
+      }
+      return best;
+    }
+
+    function renderAndDither() {
+      if (!loadedImg) return;
+      rawCtx.fillStyle = "#ffffff";
+      rawCtx.fillRect(0, 0, 240, 240);
+      rawCtx.drawImage(
+        loadedImg,
+        imgOffsetX,
+        imgOffsetY,
+        loadedImg.width * imgScale,
+        loadedImg.height * imgScale
+      );
+
+      const imgData = rawCtx.getImageData(0, 0, 240, 240);
+      const pixels = new Float32Array(imgData.data.length);
+      for (let i = 0; i < imgData.data.length; i++) pixels[i] = imgData.data[i];
+
+      const codeMap = new Uint8Array(240 * 240);
+
+      for (let y = 0; y < 240; y++) {
+        for (let x = 0; x < 240; x++) {
+          const idx = (y * 240 + x) * 4;
+          const oldR = pixels[idx];
+          const oldG = pixels[idx + 1];
+          const oldB = pixels[idx + 2];
+
+          const closest = findClosestColor(oldR, oldG, oldB);
+          imgData.data[idx] = closest.r;
+          imgData.data[idx + 1] = closest.g;
+          imgData.data[idx + 2] = closest.b;
+          imgData.data[idx + 3] = 255;
+          codeMap[y * 240 + x] = closest.code;
+
+          const errR = oldR - closest.r;
+          const errG = oldG - closest.g;
+          const errB = oldB - closest.b;
+
+          const distribute = (nx, ny, factor) => {
+            if (nx >= 0 && nx < 240 && ny >= 0 && ny < 240) {
+              const nIdx = (ny * 240 + nx) * 4;
+              pixels[nIdx]     += errR * factor;
+              pixels[nIdx + 1] += errG * factor;
+              pixels[nIdx + 2] += errB * factor;
+            }
+          };
+
+          distribute(x + 1, y,     7 / 16);
+          distribute(x - 1, y + 1, 3 / 16);
+          distribute(x,     y + 1, 5 / 16);
+          distribute(x + 1, y + 1, 1 / 16);
+        }
+      }
+
+      previewCtx.putImageData(imgData, 0, 0);
+
+      packedBuffer = new Uint8Array(28800);
+      for (let i = 0; i < 28800; i++) {
+        const p1 = codeMap[i * 2] & 0x0F;
+        const p2 = codeMap[i * 2 + 1] & 0x0F;
+        packedBuffer[i] = (p1 << 4) | p2;
+      }
+
+      if (dataChar) sendBtn.disabled = false;
+      statusText.textContent = "Ready • 28.8 KB packed for Spectra 6";
+    }
+
+    connectBtn.addEventListener("click", async () => {
+      try {
+        if (!navigator.bluetooth) {
+          alert("Web Bluetooth is not supported in this browser. Use Chrome/Edge (or Bluefy on iOS).");
+          return;
+        }
+        statusText.textContent = "Scanning for LonoTag...";
+        bleDevice = await navigator.bluetooth.requestDevice({
+          filters: [{ namePrefix: "LonoTag" }],
+          optionalServices: [SERVICE_UUID]
+        });
+
+        bleDevice.addEventListener("gattserverdisconnected", onDisconnected);
+        const server = await bleDevice.gatt.connect();
+        const service = await server.getPrimaryService(SERVICE_UUID);
+        cmdChar = await service.getCharacteristic(CMD_CHAR_UUID);
+        dataChar = await service.getCharacteristic(DATA_CHAR_UUID);
+
+        bleStatus.textContent = "Connected";
+        bleStatus.classList.add("connected");
+        connectBtn.textContent = "Connected to " + bleDevice.name;
+        if (packedBuffer) sendBtn.disabled = false;
+        statusText.textContent = "Connected! Ready to send photo.";
+      } catch (err) {
+        statusText.textContent = "Connection canceled or failed.";
+        console.error(err);
+      }
+    });
+
+    function onDisconnected() {
+      bleStatus.textContent = "Disconnected";
+      bleStatus.classList.remove("connected");
+      connectBtn.textContent = "2. Connect LonoTag (BLE)";
+      sendBtn.disabled = true;
+      cmdChar = null;
+      dataChar = null;
+      statusText.textContent = "LonoTag disconnected.";
+    }
+
+    sendBtn.addEventListener("click", async () => {
+      if (!packedBuffer || !cmdChar || !dataChar) return;
+      try {
+        sendBtn.disabled = true;
+        progressWrap.style.display = "block";
+        progressBar.style.width = "0%";
+
+        const slot = parseInt(slotSelect.value, 10);
+
+        statusText.textContent = "Starting upload to Slot " + (slot + 1) + "...";
+        await cmdChar.writeValue(new Uint8Array([0x01, slot]));
+
+        const CHUNK_SIZE = 240;
+        for (let offset = 0; offset < packedBuffer.length; offset += CHUNK_SIZE) {
+          const chunk = packedBuffer.slice(offset, offset + CHUNK_SIZE);
+          await dataChar.writeValueWithoutResponse(chunk);
+          const pct = Math.round(((offset + chunk.length) / packedBuffer.length) * 100);
+          progressBar.style.width = pct + "%";
+          statusText.textContent = "Uploading... " + pct + "%";
+          await new Promise((r) => setTimeout(r, 12));
+        }
+
+        statusText.textContent = "Refreshing E Ink screen (~15-25s)...";
+        await cmdChar.writeValue(new Uint8Array([0x02, slot]));
+        statusText.textContent = "Done! Image saved & displayed.";
+      } catch (err) {
+        statusText.textContent = "Transfer error: " + err.message;
+        console.error(err);
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
