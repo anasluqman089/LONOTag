@@ -1,20 +1,26 @@
-Name,Designator,Quantity,Unit Price (USD),Total Price (USD),Buy Link
-"10uF 25V 0603 Capacitor",C1,1,0.028,0.028,https://www.lcsc.com/product-detail/C96446.html
-"100nF 50V 0603 Capacitor",C2,1,0.005,0.005,https://lcsc.com
-"1uF 50V 0603 Capacitor","C3, C4, C5, C6",4,0.009,0.036,https://lcsc.com
-"1uF 25V 0402 Capacitor","C7, C8, C9, C10, C11, C12, C13, C14, C15",9,0.012,0.108,https://lcsc.com
-"MBR0530 Schottky Diode (SOD-123)","D1, D2, D3",3,0.020,0.060,https://lcsc.com
-"24-Pin 0.5mm FPC Connector",J1,1,0.529,0.529,https://lcsc.com
-"47uH 4018 Shielded Power Inductor",L1,1,0.064,0.064,https://lcsc.com
-"BSS138 N-Channel MOSFET (SOT-23)",Q1,1,0.072,0.072,https://lcsc.com
-"SI2301 P-Channel MOSFET (SOT-23)",Q2,1,0.480,0.480,https://www.lcsc.com/product-detail/C145226.html
-"AO3400A N-Channel MOSFET (SOT-23)",Q3,1,0.075,0.075,https://www.lcsc.com/product-detail/C20917.html
-"10kOhm 0603 Resistor",R1,1,0.002,0.002,https://lcsc.com
-"100kOhm 0603 Resistor","R2, R3",2,0.002,0.004,https://lcsc.com
-"1MOhm 0603 Resistor",R4,1,0.002,0.002,https://lcsc.com
-"2.2Ohm 0805 Resistor",R5,1,0.006,0.006,https://lcsc.com
-"SMD Tactile Pushbutton Switch",SW1,1,0.165,0.165,https://www.lcsc.com/product-detail/C118141.html
-"Seeed Studio XIAO nRF52840",U1,1,9.900,9.900,https://lcsc.com
-"1.54-inch 6-Color E-Paper Raw Display",Display,1,7.490,7.490,https://waveshare.com
-"3.7V 120mAh 302025 LiPo Battery",Battery,1,2.500,2.500,https://shopee.com.my
-"3x1mm N52 Neodymium Disc Magnets",Magnets,8,0.125,1.000,https://shopee.com.my
+Part,Type,Quantity,Unit price (USD),Line total (USD),Link,Vendor,Funding,Notes,Designator
+10uF 25V 0603 Capacitor,Part,1,0.28,0.28,https://www.digikey.my/en/products/detail/murata-electronics/GRT188R61E106ME13D/5416745,,Grant,,C1
+100nF 50V 0603 Capacitor,Part,1,0.14,0.14,https://www.digikey.my/en/products/detail/yageo/CC0603KRX7R9BB104/2103082,,Grant,,C2
+1uF 50V 0603 Capacitor,Part,4,0.34,1.36,https://www.digikey.my/en/products/detail/yageo/CC0603KRX5R9BB105/5195195,,Grant,,"C3, C4, C5, C6"
+1uF 25V 0402 Capacitor,Part,9,0.19,1.71,https://www.digikey.my/en/products/detail/samsung-electro-mechanics/CL05A105KA5NQNC/3887103,,Grant,,"C7, C8, C9, C10, C11, C12, C13, C14, C15"
+MBR0530 Schottky Diode (SOD-123),Part,3,0.31,0.93,https://www.digikey.my/en/products/detail/onsemi/MBR0530T1G/918575,,Grant,,"D1, D2, D3"
+24-Pin 0.5mm FPC Connector,Part,1,2.41,2.41,https://www.digikey.my/en/products/detail/hirose-electric-co-ltd/FH12-24S-0-5SH-55/1110322,,Grant,,J1
+47uH 4018 Shielded Power Inductor,Part,1,0.37,0.37,https://www.digikey.my/en/products/detail/bourns-inc/SRN4018-470M/3821628,,Grant,,L1
+BSS138 N-Channel MOSFET (SOT-23),Part,1,0.35,0.35,https://www.digikey.my/en/products/detail/onsemi/BSS138LT1G/918376,,Grant,,Q1
+SI2301 P-Channel MOSFET (SOT-23),Part,1,0.76,0.76,https://www.digikey.my/en/products/detail/vishay-siliconix/SI2301CDS-T1-E3/2622018,,Grant,,Q2
+AO3400A N-Channel MOSFET (SOT-23),Part,1,0.52,0.52,https://www.digikey.my/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855772,,Grant,,Q3
+10kOhm 0603 Resistor,Part,1,0.10,0.10,https://www.digikey.my/en/products/detail/vishay-dale/CRCW060310K0FKEA/1174782,,Grant,,R1
+100kOhm 0603 Resistor,Part,2,0.10,0.20,https://www.digikey.my/en/products/detail/vishay-dale/CRCW0603100KFKEA/1174896,,Grant,,"R2, R3"
+1MOhm 0603 Resistor,Part,1,0.10,0.10,https://www.digikey.my/en/products/detail/vishay-dale/CRCW06031M00FKEA/1175010,,Grant,,R4
+2.2Ohm 0805 Resistor,Part,1,0.13,0.13,https://www.digikey.my/en/products/detail/vishay-dale/CRCW08052R20FNEA/1175331,,Grant,,R5
+SMD Tactile Pushbutton Switch,Part,1,0.58,0.58,https://www.digikey.my/en/products/detail/littelfuse-c-k/PTS810SJM250SMTR-LFS/4176610l,,Grant,,SW1
+Seeed Studio XIAO nRF52840,Part,1,9.90,9.90,https://shopee.com.my/XIAO-nRF52840-Plus-Sense-Mini-Development-Board-Module-Based-on-Nordic-MCU-i.1649836180.40732982275?extraParams=%7B%22display_model_id%22%3A371273884046%2C%22model_selection_logic%22%3A3%7D&image_ids=cn-11134207-820l4-mr2uhnshf08wd7,,Grant,,U1
+1.54-inch 6-Color E-Paper Raw Display,Part,1,7.49,7.49,https://waveshare.com,,Grant,,Display
+3.7V 120mAh 601230 LiPo Battery,Part,1,2.50,2.50,https://shopee.com.my/3.7V-LiPo-Battery-(2-Wire)-Lithium-Polymer-Batteri-for-MP3-Bluetooth-Recorder-MP4-GPS-Camcorder-i.126211897.16259884131?extraParams=%7B%22display_model_id%22%3A97593106869%2C%22model_selection_logic%22%3A3%7D&image_ids=my-11134207-7r98v-lz8hzm70vgix27,,Paying myself,,Battery
+3x1mm N52 Neodymium Disc Magnets,Part,16,0.115,1.84,https://shopee.com.my/10pcs-Diameter-1mm-2mm-3mm-4mm-5mm-Neodymium-strong-round-magnet-SUPER-STRONG-i.16894736.10586441087?extraParams=%7B%22display_model_id%22%3A48332330902%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134253-82590-mw498950pnnx08,,Paying myself,,Magnets
+PCB,PCB,1,4.00,4.00,https://cart.jlcpcb.com,,Grant,,
+PCB Assembly Fee,Tax or fee,1,63.41,63.41,https://cart.jlcpcb.com/,,Grant,,
+PCB Shipping Fee (UPS Worldwide Express Saveer),Shipping,1,9.10,9.10,https://cart.jlcpcb.com,,Grant,,
+3D printing,3D printed,1,5.00,5.00,https://printlegion.hackclub.com/,,Grant,,
+Total,,,,113.18,,,,,
+Grant total,,,,108.84,,,,,
