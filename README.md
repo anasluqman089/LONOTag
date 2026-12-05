@@ -37,6 +37,9 @@ So **LonoTag** is a spin off of the Kodak Slidetag but without the tracking feat
 3. **Display Mounting:** Adhere the bare 1.54" Spectra 6 glass flat onto the back side of the PCB using thin `0.15 mm` double-sided acrylic tape, wrap the 24-pin flex ribbon cleanly around the board edge, and lock it into `J1`.
 4. **Magnetic Enclosure:** Press-fit four `3 × 1 mm` N52 neodymium magnets into the corners of the main 3D-printed housing and four matching-polarity magnets into the removable front slide bezel.
 
+## CAD
+https://cad.onshape.com/documents/476e58f6717b243f6d71725b/w/42ee648657f337d7388eb206/e/a104dc3db7aa731619ad3a1a?renderMode=0&uiState=6b140c42db94dc7119d79c3f
+
 ## Bill of Materials (BOM)
 
 | Part | Type | Quantity | Unit price (USD) | Line total (USD) | Link | Vendor | Funding | Notes | Designator |
